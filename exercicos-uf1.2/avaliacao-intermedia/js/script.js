@@ -200,7 +200,8 @@ formulario.addEventListener("submit", function (evento) {//  Submit = quando se 
     primeiroCampoErrado = campoData;
   }
 
-  const mensagemAdulto = validarAdulto(campoAdulto.value);
+  
+  mensagemAdulto = validarAdulto(campoAdulto.value);
   mostrarErro(campoAdulto, erroAdulto, mensagemAdulto);
   if (mensagemAdulto !== "" && primeiroCampoErrado === null) {
     primeiroCampoErrado = campoAdulto;

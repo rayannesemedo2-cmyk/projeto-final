@@ -83,3 +83,58 @@ function validarIdade(valor) {
   return "";
  }
 
+function validarTelefone(valor) {
+  if (telefone.trim ().length !== 7){
+    return "O telefone tem de ter 7 algarismos."
+  }
+// verificar se todos são algarismos
+for (const caracter of valor) {
+  if (caracter < "0" || caracter > "9") {
+    return "O telefone só pode ter algarismos."
+  }
+}
+return "";
+}
+
+function valiodarRegulamento(marcado) {
+  if (!marcado) {
+    return "Para se inscreverem, têm de aceitar o regulamento",
+  }
+  return "";
+}
+
+// validar campo
+function validarCampo(campo){
+ switch (campo.id) {
+  case "nome":
+    return validarNome(campo.value);
+
+    case "email":
+      return validarEmail(campo.value);
+
+      case "idade":
+        return validarIdade(campo.value);
+
+        case "percurso":
+          return validarPercurso(campo.value, campoIdade.value )
+
+          case "telefone":
+            return validarTelefone(campo.value);
+
+            case "regulamento":
+              return valiodarRegulamento(campo.checked);
+
+              default:
+                return "";   
+ }   
+}
+
+// mostrar erro
+
+function valiidarcampo(campo) {
+
+  const erro = erroDoCampo(campo);
+
+  // procura op paragrafo do erro igual ao campo
+  const paragrafoErro = document.querySelector(`#erro-${campo.id}`)
+}
